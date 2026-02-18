@@ -18,6 +18,7 @@ import {
   Legend,
 } from "recharts"
 import { Download, TrendingUp, TrendingDown, Users, DollarSign } from "lucide-react"
+import { formatCurrency, formatNumber } from "@/lib/utils"
 
 // Mock data for charts
 const topMorosos = [
@@ -90,7 +91,7 @@ export default function ReportesPage() {
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Deuda Total</p>
-              <p className="text-xl font-bold text-foreground">${totalDeuda.toLocaleString()}</p>
+              <p className="text-xl font-bold text-foreground">{formatCurrency(totalDeuda)}</p>
             </div>
           </div>
         </Card>
@@ -112,7 +113,7 @@ export default function ReportesPage() {
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Promedio/Cliente</p>
-              <p className="text-xl font-bold text-foreground">${deudaPromedio.toLocaleString()}</p>
+              <p className="text-xl font-bold text-foreground">{formatCurrency(deudaPromedio)}</p>
             </div>
           </div>
         </Card>
@@ -157,7 +158,7 @@ export default function ReportesPage() {
                   <XAxis type="number" tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`} />
                   <YAxis type="category" dataKey="name" width={60} />
                   <Tooltip 
-                    formatter={(value: number) => [`$${value.toLocaleString()}`, "Deuda"]}
+                    formatter={(value: number) => [formatCurrency(value), "Deuda"]}
                     contentStyle={tooltipStyle}
                   />
                   <Bar 
@@ -188,7 +189,7 @@ export default function ReportesPage() {
                   <XAxis dataKey="date" />
                   <YAxis tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`} />
                   <Tooltip 
-                    formatter={(value: number) => [`$${value.toLocaleString()}`, "Deuda Total"]}
+                    formatter={(value: number) => [formatCurrency(value), "Deuda Total"]}
                     contentStyle={tooltipStyle}
                   />
                   <Line
@@ -263,7 +264,7 @@ export default function ReportesPage() {
                   <XAxis dataKey="month" />
                   <YAxis tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`} />
                   <Tooltip 
-                    formatter={(value: number) => [`$${value.toLocaleString()}`]}
+                    formatter={(value: number) => [formatCurrency(value)]}
                     contentStyle={tooltipStyle}
                   />
                   <Legend />

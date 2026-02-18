@@ -14,6 +14,7 @@ import {
   CircleDot
 } from "lucide-react"
 import { type Client, type ClientStatus } from "@/lib/types"
+import { formatCurrency } from "@/lib/utils"
 import { PaymentModal } from "@/components/dashboard/payment-modal"
 
 // Mock data
@@ -142,7 +143,7 @@ export default function ClientesPage() {
                     Deuda total
                   </span>
                   <span className={`font-semibold ${client.status === "red" ? "text-destructive" : "text-foreground"}`}>
-                    ${client.amount.toLocaleString()}
+                    {formatCurrency(client.amount)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
@@ -210,7 +211,7 @@ export default function ClientesPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 bg-muted/50 rounded-lg">
                   <p className="text-sm text-muted-foreground">Deuda Total</p>
-                  <p className="text-2xl font-bold text-foreground">${selectedClient.amount.toLocaleString()}</p>
+                  <p className="text-2xl font-bold text-foreground">{formatCurrency(selectedClient.amount)}</p>
                 </div>
                 <div className="p-4 bg-muted/50 rounded-lg">
                   <p className="text-sm text-muted-foreground">Ultimo Fiado</p>

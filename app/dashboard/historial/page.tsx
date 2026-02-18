@@ -17,6 +17,7 @@ import {
   TrendingDown,
   Clock,
 } from "lucide-react"
+import { formatCurrency, formatDateShort, formatTime as formatTimeUtil } from "@/lib/utils"
 
 type TransactionType = "debt" | "payment"
 
@@ -54,22 +55,11 @@ const mockHistory: HistoryEntry[] = [
 ]
 
 function formatDate(date: Date): string {
-  return date.toLocaleDateString("es-AR", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  })
+  return formatDateShort(date)
 }
 
 function formatTime(date: Date): string {
-  return date.toLocaleTimeString("es-AR", {
-    hour: "2-digit",
-    minute: "2-digit",
-  })
-}
-
-function formatDateForInput(date: Date): string {
-  return date.toISOString().split("T")[0]
+  return formatTimeUtil(date)
 }
 
 export default function HistorialPage() {
@@ -187,7 +177,7 @@ export default function HistorialPage() {
             <div>
               <p className="text-sm text-muted-foreground">Deudas Registradas</p>
               <p className="text-2xl font-bold text-foreground">
-                ${totalDebts.toLocaleString()}
+                {formatCurrency(totalDebts)}
               </p>
             </div>
           </CardContent>
@@ -200,7 +190,7 @@ export default function HistorialPage() {
             <div>
               <p className="text-sm text-muted-foreground">Pagos Recibidos</p>
               <p className="text-2xl font-bold text-foreground">
-                ${totalPayments.toLocaleString()}
+                {formatCurrency(totalPayments)}
               </p>
             </div>
           </CardContent>
@@ -380,10 +370,10 @@ export default function HistorialPage() {
                           }`}
                           style={entry.type === "payment" ? { color: "#16a34a" } : undefined}
                         >
-                          {entry.type === "debt" ? "+" : "-"}${entry.amount.toLocaleString()}
+                          {entry.type === "debt" ? "+" : "-"}{formatCurrency(entry.amount)}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          {formatTime(entry.date)} &middot; Saldo: ${entry.balanceAfter.toLocaleString()}
+                          {formatTime(entry.date)} &middot; Saldo: {formatCurrency(entry.balanceAfter)}
                         </p>
                       </div>
                     </CardContent>

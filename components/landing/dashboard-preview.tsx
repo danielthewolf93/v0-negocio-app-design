@@ -3,6 +3,7 @@
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Plus, DollarSign, Users, AlertTriangle, TrendingUp } from "lucide-react"
+import { formatCurrency } from "@/lib/utils"
 
 const mockClients = [
   { name: "Juan Perez", amount: 4500, days: 3, status: "green" },
@@ -117,7 +118,7 @@ export function DashboardPreview() {
                       <span className={`font-semibold ${
                         client.status === "red" ? "text-destructive" : "text-foreground"
                       }`}>
-                        ${client.amount.toLocaleString()}
+                        {formatCurrency(client.amount)}
                       </span>
                       <Button size="sm" variant="outline" className="h-8 bg-transparent">
                         Pago

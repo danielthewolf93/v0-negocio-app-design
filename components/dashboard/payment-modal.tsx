@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { X } from "lucide-react"
 import { type Client } from "@/lib/types"
+import { formatCurrency } from "@/lib/utils"
 
 interface PaymentModalProps {
   client: Client
@@ -70,7 +71,7 @@ export function PaymentModal({ client, type, onClose, onSubmit }: PaymentModalPr
           <div className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
             <span className="text-sm text-muted-foreground">Deuda actual</span>
             <span className="text-lg font-semibold text-foreground">
-              ${client.amount.toLocaleString()}
+              {formatCurrency(client.amount)}
             </span>
           </div>
 
@@ -108,7 +109,7 @@ export function PaymentModal({ client, type, onClose, onSubmit }: PaymentModalPr
                   onClick={() => handleQuickAmount(value)}
                   className={amount === value.toString() ? "border-primary bg-primary/10" : ""}
                 >
-                  ${value.toLocaleString()}
+                  {formatCurrency(value)}
                 </Button>
               ))}
             </div>
@@ -122,7 +123,7 @@ export function PaymentModal({ client, type, onClose, onSubmit }: PaymentModalPr
               className="w-full bg-transparent"
               onClick={() => handleQuickAmount(client.amount)}
             >
-              Pagar todo (${client.amount.toLocaleString()})
+              Pagar todo ({formatCurrency(client.amount)})
             </Button>
           )}
 
@@ -133,10 +134,10 @@ export function PaymentModal({ client, type, onClose, onSubmit }: PaymentModalPr
               <span className={`text-lg font-semibold ${
                 type === "payment" ? "text-success" : "text-foreground"
               }`}>
-                ${Math.max(0, type === "debt" 
+                {formatCurrency(Math.max(0, type === "debt" 
                   ? client.amount + Number.parseFloat(amount) 
                   : client.amount - Number.parseFloat(amount)
-                ).toLocaleString()}
+                ))}
               </span>
             </div>
           )}

@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card"
 import { DollarSign, Users, AlertTriangle, TrendingUp } from "lucide-react"
+import { formatCurrency } from "@/lib/utils"
 
 interface KPICardsProps {
   totalDebt: number
@@ -12,7 +13,7 @@ export function KPICards({ totalDebt, clientsWithDebt, atRiskClients, averageDeb
   const kpis = [
     {
       label: "Deuda Total",
-      value: `$${totalDebt.toLocaleString()}`,
+      value: formatCurrency(totalDebt),
       icon: DollarSign,
       color: "primary",
     },
@@ -30,7 +31,7 @@ export function KPICards({ totalDebt, clientsWithDebt, atRiskClients, averageDeb
     },
     {
       label: "Deuda Promedio",
-      value: `$${averageDebt.toLocaleString()}`,
+      value: formatCurrency(averageDebt),
       icon: TrendingUp,
       color: "success",
     },
