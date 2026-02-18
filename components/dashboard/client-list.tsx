@@ -21,6 +21,7 @@ import {
   ArrowUpDown
 } from "lucide-react"
 import { type Client, type ClientStatus } from "@/lib/types"
+import { formatCurrency } from "@/lib/utils"
 import { PaymentModal } from "./payment-modal"
 
 interface ClientListProps {
@@ -188,7 +189,7 @@ export function ClientList({ clients, onAddDebt, onPayment, onUpdateStatus }: Cl
                   <span className={`font-semibold text-sm sm:text-base ${
                     client.status === "red" ? "text-destructive" : "text-foreground"
                   }`}>
-                    ${client.amount.toLocaleString()}
+                    {formatCurrency(client.amount)}
                   </span>
 
                   {/* Quick actions */}
@@ -261,7 +262,7 @@ export function ClientList({ clients, onAddDebt, onPayment, onUpdateStatus }: Cl
             {filteredClients.length} cliente{filteredClients.length !== 1 ? "s" : ""}
           </span>
           <span className="font-semibold text-foreground">
-            Total: ${filteredClients.reduce((sum, c) => sum + c.amount, 0).toLocaleString()}
+            Total: {formatCurrency(filteredClients.reduce((sum, c) => sum + c.amount, 0))}
           </span>
         </div>
       </Card>
