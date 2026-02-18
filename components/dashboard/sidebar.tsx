@@ -9,6 +9,7 @@ import {
   Users, 
   BarChart3, 
   Settings,
+  History,
   HelpCircle,
   LogOut
 } from "lucide-react"
@@ -16,6 +17,7 @@ import {
 const navigation = [
   { name: "Panel de Control", href: "/dashboard", icon: LayoutDashboard },
   { name: "Clientes", href: "/dashboard/clientes", icon: Users },
+  { name: "Historial", href: "/dashboard/historial", icon: History },
   { name: "Reportes", href: "/dashboard/reportes", icon: BarChart3 },
   { name: "Configuracion", href: "/dashboard/configuracion", icon: Settings },
 ]
