@@ -4,9 +4,11 @@ import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Menu, X, BookOpenCheck } from "lucide-react"
+import { RegistrationModal } from "./registration-modal"
 
 export function LandingHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   return (
     <header className="sticky top-0 z-50 bg-card/80 backdrop-blur-md border-b border-border">
@@ -38,8 +40,11 @@ export function LandingHeader() {
             <Button variant="ghost" asChild>
               <Link href="/dashboard">Iniciar Sesion</Link>
             </Button>
-            <Button className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
-              <Link href="/dashboard">Probar Gratis</Link>
+            <Button 
+              className="bg-accent text-accent-foreground hover:bg-accent/90"
+              onClick={() => setIsModalOpen(true)}
+            >
+              Probar Gratis
             </Button>
           </div>
 
@@ -85,14 +90,23 @@ export function LandingHeader() {
                 <Button variant="outline" asChild>
                   <Link href="/dashboard">Iniciar Sesion</Link>
                 </Button>
-                <Button className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
-                  <Link href="/dashboard">Probar Gratis</Link>
+                <Button 
+                  className="bg-accent text-accent-foreground hover:bg-accent/90"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    setIsModalOpen(true)
+                  }}
+                >
+                  Probar Gratis
                 </Button>
               </div>
             </nav>
           </div>
         )}
       </div>
+
+      {/* Registration Modal */}
+      <RegistrationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </header>
   )
 }

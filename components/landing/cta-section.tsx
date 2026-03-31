@@ -1,6 +1,10 @@
+"use client"
+
+import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Check } from "lucide-react"
+import { RegistrationModal } from "./registration-modal"
 
 const benefits = [
   "Sin tarjeta de credito",
@@ -9,6 +13,8 @@ const benefits = [
 ]
 
 export function CTASection() {
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
   return (
     <section id="precios" className="py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -42,12 +48,10 @@ export function CTASection() {
               <Button 
                 size="lg" 
                 className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90 text-base px-8 py-6"
-                asChild
+                onClick={() => setIsModalOpen(true)}
               >
-                <Link href="/dashboard">
-                  Probar Demo Gratis
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
+                Probar Demo Gratis
+                <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
               <Button 
                 size="lg" 
@@ -60,6 +64,9 @@ export function CTASection() {
                 </Link>
               </Button>
             </div>
+
+            {/* Registration Modal */}
+            <RegistrationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
             {/* Pricing hint */}
             <p className="mt-8 text-sm text-primary-foreground/60">

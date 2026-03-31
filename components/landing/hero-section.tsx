@@ -1,8 +1,14 @@
+"use client"
+
+import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Clock, Shield, Smartphone } from "lucide-react"
+import { RegistrationModal } from "./registration-modal"
 
 export function HeroSection() {
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
   return (
     <section className="relative overflow-hidden py-20 sm:py-32">
       {/* Background decoration */}
@@ -33,11 +39,13 @@ export function HeroSection() {
 
           {/* CTA Buttons */}
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90 text-base px-8 py-6" asChild>
-              <Link href="/dashboard">
-                Probar Demo Gratis
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
+            <Button 
+              size="lg" 
+              className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90 text-base px-8 py-6"
+              onClick={() => setIsModalOpen(true)}
+            >
+              Probar Demo Gratis
+              <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             <Button size="lg" variant="outline" className="w-full sm:w-auto text-base px-8 py-6 bg-transparent" asChild>
               <Link href="#demo">
@@ -45,6 +53,9 @@ export function HeroSection() {
               </Link>
             </Button>
           </div>
+
+          {/* Registration Modal */}
+          <RegistrationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
           {/* Trust indicators */}
           <div className="mt-12 flex flex-wrap items-center justify-center gap-8">
